@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+}
+
+#ui {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.love {
+  position: absolute;
+}
+
+.love_word {
+  color: #ff4da6;
+  font-size: 14px;
+  text-shadow: 0 0 10px white;
+  font-family: Arial;
+}
+</style>
+</head>
+
+<body>
+
+<div id="ui"></div>
+
+<script>
+let ui = document.getElementById("ui");
+
+for (let i = 0; i < 200; i++) {
+
+  let t = Math.PI * 2 * (i / 200);
+
+  // ❤️ formule du cœur
+  let x = 16 * Math.pow(Math.sin(t), 3);
+  let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+  let love = document.createElement("div");
+  love.className = "love";
+
+  love.innerHTML = `<div class="love_word">I Love You ❤️</div>`;
+
+  love.style.left = (window.innerWidth/2 + x * 15) + "px";
+  love.style.top = (window.innerHeight/2 + y * 15) + "px";
+
+  ui.appendChild(love);
+}
+</script>
+
+</body>
+</html>
